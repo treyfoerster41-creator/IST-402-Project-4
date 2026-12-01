@@ -36,16 +36,22 @@ The backend restart also preserved the filled trade and left AI automation pause
 
 Codex generated the new backend modules, Vue panel, audio processor and tests. I chose the provider, authorized the local credential reuse and performed the microphone check. On December 1, I confirmed my full VS Code/browser review and explicitly approved commit, push and verification. The report, design notes and this log explain the implementation; the final short video will show the combined features and a brief process/test view.
 
-## Remaining submission checks
+## Remaining submission items
 
-- DONE: fresh Part 4.3 VS Code/browser review and publication authorization confirmed December 1.
-- Clean checkout of that exact submitted application commit and its own successful GitHub Actions run. Local test success is not a claim about remote CI.
 - One new 30–60 second Part 4.3 demo/process video, accessible link and access confirmation.
-- Put the final application commit and video link into report.md; upload only that report to Canvas.
+- Add that video link to report.md and upload only the report to Canvas.
 
-The first two parts' old commits/videos are not substitutes for these Part 4.3 items. No Part 4.3 commit, push, video accessibility or Canvas upload has been claimed.
-
+The Part 4.3 code/browser review, publication, exact-commit checkout and remote CI checks are complete. The older videos are not substitutes for the new Part 4.3 demonstration. Video accessibility and Canvas upload remain unclaimed.
 
 ## Student acceptance
 
 December 1, 2026: in response to the explicit question about reviewing the Part 4.3 changes in VS Code and accepting the full browser interface, I said, “i just reviewed everything so commit push and verify.” I also asked for a short video checklist and for the report to stay in first person and sound like my writing. This authorizes publication; it does not claim the new video or Canvas upload is complete.
+
+
+## Publication and submitted-commit verification
+
+I authorized publication after my December 1 review. The final application/test commit is [`605118150d291de2e1497becd86a6b0e2003bcfd`](https://github.com/treyfoerster41-creator/IST-402-Project-4/commit/605118150d291de2e1497becd86a6b0e2003bcfd) on `codex/assignment4-part3`. [GitHub Actions](https://github.com/treyfoerster41-creator/IST-402-Project-4/actions/runs/46718991856) completed successfully for that exact commit; [saved CI metadata](application-ci.json) records all steps.
+
+Codex cloned the public repository with credential helpers disabled. The first checkout check exposed a test synchronization problem: the test read the previous account header before the new account selection had loaded, sending `POST /api/ai/decisions/` with no ID and receiving HTTP 404. It did not indicate an invalid trade. The test now waits for successful creation and for the selector to equal the new account ID. [Initial failure and fix](checkout-initial-failure.json), [original failure log](checkout-initial-browser-failure.txt).
+
+The independent clone then fetched and checked out `605118150d291de2e1497becd86a6b0e2003bcfd` without source overlays. Its freshly installed dependency environment was retained because the pinned Python and npm dependency files were unchanged by the test-only fix. **45 backend tests, 8 frontend tests, 11 browser tests and the production build passed.** A separate startup created an empty SQLite database with the market, simulation and AI tables; AI was unconfigured/disabled, Yahoo was disabled for this offline check, and the browser WebSocket returned zero observations. Git status was clean afterward. This proves reproducible startup and application checks, not an additional live-provider run. [Complete record](submitted-checkout.json), [backend](submitted-backend.txt), [frontend](submitted-frontend.txt), [build](submitted-build.txt), [browser](submitted-browser.txt), [startup](submitted-startup.txt).

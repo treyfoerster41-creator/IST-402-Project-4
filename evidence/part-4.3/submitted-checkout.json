@@ -1,0 +1,74 @@
+{
+  "verified_at": "2026-12-01T18:48:45.613357+00:00",
+  "application_commit": "605118150d291de2e1497becd86a6b0e2003bcfd",
+  "repository": "https://github.com/treyfoerster41-creator/IST-402-Project-4.git",
+  "checkout": "/var/folders/m2/rg5c472n121g_jvl3rgfpkvc0000gn/T/assignment4-submitted-d26gxm__/checkout",
+  "commands": [
+    {
+      "name": "fetch",
+      "exit_code": 0
+    },
+    {
+      "name": "checkout",
+      "exit_code": 0
+    },
+    {
+      "name": "backend",
+      "exit_code": 0
+    },
+    {
+      "name": "frontend",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "name": "browser",
+      "exit_code": 0
+    }
+  ],
+  "public_clone_verified": true,
+  "dependency_install": "Fresh environment from initial public clone; same locked requirements retained for test-only fix.",
+  "initial_dependency_commands": [
+    {
+      "name": "clone",
+      "exit_code": 0
+    },
+    {
+      "name": "venv",
+      "exit_code": 0
+    },
+    {
+      "name": "pip",
+      "exit_code": 0
+    },
+    {
+      "name": "npm",
+      "exit_code": 0
+    }
+  ],
+  "dependency_locks_unchanged": true,
+  "no_key_or_working_database_copied": true,
+  "empty_database_startup": {
+    "passed": true,
+    "observations": 0,
+    "feed_status": "unavailable",
+    "ai_configured": false,
+    "tables": [
+      "ai_audio_sessions",
+      "ai_bots",
+      "ai_decisions",
+      "ai_interactions",
+      "candles",
+      "observations",
+      "simulated_fills",
+      "simulated_orders",
+      "simulation_runs",
+      "sqlite_sequence"
+    ]
+  },
+  "git_status_after_checks": "",
+  "passed": true
+}

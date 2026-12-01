@@ -45,6 +45,6 @@ test_practice_persists_auditable_run_orders_fills (test_strategy.PersistenceTest
 test_saved_yahoo_backtest_empty_and_receipt_cutoff (test_strategy.PersistenceTests.test_saved_yahoo_backtest_empty_and_receipt_cutoff) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.717s
+Ran 45 tests in 0.786s
 
 OK

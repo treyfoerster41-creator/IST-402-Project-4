@@ -10,4 +10,4 @@ computing gzip size...
 dist/index.html                   0.37 kB │ gzip:   0.28 kB
 dist/assets/index-CurlnuvO.css   11.64 kB │ gzip:   3.00 kB
 dist/assets/index-CsJhR3kT.js   300.60 kB │ gzip: 102.94 kB
-✓ built in 663ms
+✓ built in 805ms
