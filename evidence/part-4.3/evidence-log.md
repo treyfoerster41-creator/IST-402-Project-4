@@ -34,14 +34,11 @@ The backend restart also preserved the filled trade and left AI automation pause
 | Live chat called the current candidate the latest decision | Added three actual recent checked model decisions and a readable UTC timestamp to snapshot context; clarified live paper source versus receipt-order historical warmup | Provider context now distinguishes a proposed direction from past checked decisions. Answers are safely rendered as text with limited bold formatting. |
 | Required failures must be visible | Provider failure has no fallback action; voice closes resources on denial/disconnect | Unit tests cover bad packets/disconnection; browser tests verify 16 kHz PCM frames and ended microphone tracks after a mocked live-service failure. |
 
-Codex generated the new backend modules, Vue panel, audio processor and tests. I chose the provider, authorized the local credential reuse and performed the microphone check. On December 1, I confirmed my full VS Code/browser review and explicitly approved commit, push and verification. The report, design notes and this log explain the implementation; the final short video will show the combined features and a brief process/test view.
+Codex generated the new backend modules, Vue panel, audio processor and tests. I chose the provider, authorized the local credential reuse and performed the microphone check. On December 1, I confirmed my full VS Code/browser review and explicitly approved commit, push and verification. The report, design notes and this log explain the implementation; my selected demo/process recording is now linked below; its recording limitations are stated separately from the application checks.
 
-## Remaining submission items
+## Remaining submission action
 
-- One new 30–60 second Part 4.3 demo/process video, accessible link and access confirmation.
-- Add that video link to report.md and upload only the report to Canvas.
-
-The Part 4.3 code/browser review, publication, exact-commit checkout and remote CI checks are complete. The older videos are not substitutes for the new Part 4.3 demonstration. Video accessibility and Canvas upload remain unclaimed.
+I have supplied the selected Part 4.3 video link and confirmed private-browser access. The report contains the repository, application commit, video and supporting evidence. I still need to upload only report.md to Canvas. The selected recording is about 1:23 and its local file contains no audio track; these are recording limitations, not a claim that every video requirement was met. Canvas upload remains unclaimed.
 
 ## Student acceptance
 
@@ -55,3 +52,10 @@ I authorized publication after my December 1 review. The final application/test 
 Codex cloned the public repository with credential helpers disabled. The first checkout check exposed a test synchronization problem: the test read the previous account header before the new account selection had loaded, sending `POST /api/ai/decisions/` with no ID and receiving HTTP 404. It did not indicate an invalid trade. The test now waits for successful creation and for the selector to equal the new account ID. [Initial failure and fix](checkout-initial-failure.json), [original failure log](checkout-initial-browser-failure.txt).
 
 The independent clone then fetched and checked out `605118150d291de2e1497becd86a6b0e2003bcfd` without source overlays. Its freshly installed dependency environment was retained because the pinned Python and npm dependency files were unchanged by the test-only fix. **45 backend tests, 8 frontend tests, 11 browser tests and the production build passed.** A separate startup created an empty SQLite database with the market, simulation and AI tables; AI was unconfigured/disabled, Yahoo was disabled for this offline check, and the browser WebSocket returned zero observations. Git status was clean afterward. This proves reproducible startup and application checks, not an additional live-provider run. [Complete record](submitted-checkout.json), [backend](submitted-backend.txt), [frontend](submitted-frontend.txt), [build](submitted-build.txt), [browser](submitted-browser.txt), [startup](submitted-startup.txt).
+
+
+## Selected student recording and access confirmation
+
+On December 1, 2026, I selected [this Kaltura video](https://psu.mediaspace.kaltura.com/media/t/1_zp7kz1ps) for Part 4.3 and said that it works in a private browser. The corresponding local file, `Screen Recording 2026-12-01 at 2.19.11 PM.mov`, was inspected with native AVFoundation: duration **82.50 seconds**, **zero audio tracks**. Sampled frames show the saved AAPL account with one unit, changing equity/open P/L, the checked HOLD explanation, and automation moving from paused to running with a newer decision. At the sampled chat/vision section, the answer panels were empty and voice was off; those frames do not establish a complete live chat/vision/audio demonstration.
+
+I explicitly chose to keep this approximately 1:23 recording and asked that the report acknowledge the audio issue while explaining that the live voice agent works. The local file's missing audio is verified; audio playback in the uploaded Kaltura version was not independently verified. The text-only web reader could not access the Kaltura page, so private-browser accessibility is my own confirmation. The application’s separate live chat/vision responses, synthesized-input real-provider audio round trip, and my earlier confirmation that I spoke and heard Gemini remain the supporting feature evidence. No new human-microphone test or full video compliance is claimed here. [Recording metadata](student-video-review.json).

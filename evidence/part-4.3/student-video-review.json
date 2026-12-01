@@ -1,0 +1,27 @@
+{
+  "review_date": "2026-12-01",
+  "video_url": "https://psu.mediaspace.kaltura.com/media/t/1_zp7kz1ps",
+  "selected_local_filename": "Screen Recording 2026-12-01 at 2.19.11 PM.mov",
+  "duration_seconds": 82.5,
+  "audio_tracks": 0,
+  "metadata_method": "Native AVFoundation inspection",
+  "frames_sampled_seconds": [
+    10,
+    30,
+    50,
+    70
+  ],
+  "student_selected_original": true,
+  "student_private_browser_access_confirmed": true,
+  "uploaded_audio_independently_verified": false,
+  "limitations": [
+    "Selected recording exceeds the stated 30\u201360 second duration.",
+    "Local file contains no audio track.",
+    "Sampled chat and vision panels were empty; sampled voice state was off."
+  ],
+  "separate_audio_evidence": [
+    "Student previously confirmed speaking and hearing Gemini in the browser.",
+    "Real Gemini Live round trip with synthesized speech: live-audio.json and live-audio-reply.wav."
+  ],
+  "canvas_upload": "not claimed"
+}

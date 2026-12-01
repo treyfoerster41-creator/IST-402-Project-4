@@ -4,7 +4,7 @@
 
 December 1, 2026
 
-**Submission status:** I reviewed the Part 4.3 code in VS Code and accepted the browser application on December 1. The reviewed application is now published and verified. I still need to add my new demo video link before submitting this report.
+**Submission status:** I reviewed the Part 4.3 code in VS Code and accepted the browser application on December 1. The reviewed application is published and verified. I recorded my demo, added the link below, and confirmed that it opens in a private browser.
 
 ## What I added
 
@@ -55,14 +55,17 @@ These results show that the full path works, from market data to a checked model
 - **Repository:** [IST-402-Project-4](https://github.com/treyfoerster41-creator/IST-402-Project-4)
 - **Part 4.3 branch:** [codex/assignment4-part3](https://github.com/treyfoerster41-creator/IST-402-Project-4/tree/codex/assignment4-part3)
 - **Submitted application commit:** [`605118150d291de2e1497becd86a6b0e2003bcfd`](https://github.com/treyfoerster41-creator/IST-402-Project-4/commit/605118150d291de2e1497becd86a6b0e2003bcfd)
-- **Part 4.3 demo/process video:** pending my new 30–60 second recording and accessible link. The older Part 4.2 video does not cover these features.
+- **Part 4.3 demo/process video:** [Watch my Signal Desk walkthrough](https://psu.mediaspace.kaltura.com/media/t/1_zp7kz1ps) (about 1 minute 23 seconds). I recorded it myself and checked that the link works in a private browser on December 1, 2026.
+
+**Recording note:** I’m aware that the local screen-recording file has no audio track, and I haven’t confirmed audio playback in the uploaded video. The AI voice agent itself works in the app: I tested it by speaking and hearing Gemini reply. I also included the separate [live audio test](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/live-audio.json) and [Gemini’s recorded reply](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/live-audio-reply.wav) as supporting evidence. Those checks document the working audio feature separately from my screen recording.
 
 ## Supporting documents
 
 - [README and startup instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/README.md)
 - [AI data flow and SQLite schema](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/docs/ai-design.md)
+- [Live chatbot response](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/live-chat.json) and [chart-image interpretation](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/live-vision.json)
 - [Verification and process evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/evidence-log.md)
 - [GitHub Actions workflow](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/.github/workflows/checks.yml)
 - [Agent instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/AGENTS.md) and [AI-use disclosure](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/AI-USE.md)
 
-I will add my video link and upload only report.md to Canvas. The source code and supporting evidence stay in GitHub.
+I will upload only report.md to Canvas. The source code and supporting evidence stay in GitHub.

@@ -13,5 +13,5 @@ Checks: 45 backend tests, 8 frontend tests, 11 browser tests and production buil
 Next:
 1. DONE December 1: student confirmed full VS Code/browser review and explicitly authorized commit, push and verification.
 2. DONE: reviewed code and the browser-test synchronization fix are committed/pushed to the existing repository; exact-commit checkout and remote Actions verified. Report contains the application commit and CI link.
-3. Student records one 30–60 second combined demo/process screencast following docs/demo-checklist.md, provides the accessible link and confirms access.
-4. Finalize report.md and upload only that file to Canvas. No upload or presentation has been claimed.
+3. DONE: student selected [the Part 4.3 video](https://psu.mediaspace.kaltura.com/media/t/1_zp7kz1ps) and confirmed private-browser access. The chosen recording is 82.50 seconds with no audio track in the local MOV; the report discloses the audio issue and links separate working-audio evidence. Do not claim full video compliance or independently verified uploaded audio.
+4. Report is finalized in first person with the selected link and recording note. Student uploads only report.md to Canvas. No upload or presentation has been claimed.
