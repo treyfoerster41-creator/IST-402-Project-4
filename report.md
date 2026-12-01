@@ -1,69 +1,68 @@
-# Assignment 4, Part 2 - Indicators, Simulated Trading, and Backtesting
+# Assignment 4, Part 3 — AI-Assisted Automated Trading and Interaction
 
 **Trey Foerster**
 
-November 16, 2026
+December 1, 2026
+
+**Submission status:** I reviewed the Part 4.3 code in VS Code and accepted the browser application on December 1. I approved publishing it. I still need to add my new demo video link before submitting this report.
 
 ## What I added
 
-For Part 4.2, I continued working on Signal Desk instead of starting a new application. The Yahoo live feed, candlestick chart, SQLite records, and replay from Part 4.1 are still there. I added two simple moving averages, crossover signals, simulated trading accounts, and backtesting. I used Codex to help implement the changes, run checks, and document the results.
+For Part 4.3, I added the AI features to the same Signal Desk project I used for the earlier parts. I kept the live Yahoo feed, candlestick chart, SQLite history, SMAs and backtesting from the earlier parts. I added a Gemini decision API, an automated simulated trading account, a chatbot, chart-image interpretation and a live voice conversation.
 
-The default averages are SMA(3) and SMA(8). They appear as gold and blue lines, with small arrows showing upward and downward crossovers. I asked for the repeated BUY/SELL labels to be removed because they crowded the chart. The chart now starts with a closer view of the latest 60 candles, with controls to show all loaded history. The legend makes clear that the arrows are signals; actual executions are recorded in Orders & fills. I chose short windows so the strategy can be demonstrated with the recorded data available in this project. The window lengths can be changed in the interface.
+I used Codex to help write the code, research the provider APIs, run the checks and draft the documentation. I chose Gemini so the text, vision and audio features could use the same provider. I approved reusing my existing Gemini key locally. The key stays in an ignored backend configuration file; it is not in GitHub or the browser.
 
-The strategy buys a fixed number of units on an upward crossover and sells the position on a downward crossover. Each paper account shows its cash, position, equity, fees, realized and unrealized profit or loss, and maximum drawdown. Orders and fills are listed separately from the chart and saved in SQLite. I can reload a saved run after refreshing the page.
+## How a decision becomes a simulated trade
 
-## Decisions and assumptions
+I kept the SMA crossover as the starting point. An upward crossover can propose a buy when the account is flat, and a downward crossover can propose a sell when it holds a position. Gemini can approve that direction or choose hold. It cannot choose the trade size or bypass the account rules.
 
-I kept the strategy and accounting in FastAPI, with Vue handling the controls and charts. All trades are simulated. The default account starts with $10,000, trades one unit at a time, and applies a $1 fee per fill plus 5 basis points of adverse slippage. It can hold a long position or stay in cash; it cannot short or borrow money.
+The backend sends a snapshot containing recent market observations and timestamps, up to 20 completed candles with both SMAs, the account settings, cash, position, P/L, and recent orders, fills and checked decisions. Gemini returns a context ID, buy/sell/hold action and explanation. The backend checks that response against a strict schema and the original context, then rechecks quote freshness, the completed candle, account state and controls. A stale or invalid response cannot place an order.
 
-An unfinished candle does not count toward an SMA or trigger a trade. The first complete pair of averages establishes the initial relationship. After that, a change from one side to the other creates a crossover. If the averages are equal, the strategy keeps the last clear relationship until they separate again.
+I also kept the decision separate from the fill. An approved order can use only a fresh quote received after approval, including after the time spent waiting for Gemini. Fees and slippage still apply. Duplicate requests for the same account and candle return the saved decision. AI orders expire after 30 seconds, and the bot has a limit of 10 model calls over 10 minutes per start. Pausing cancels pending AI orders but keeps a filled position visible. Everything stays simulated.
 
-I also separated a signal from its execution. A signal queues an order, and a later eligible received quote supplies the fill price. The strategy cannot use its own signal candle's close as an immediate fill. Fees are included in cash and profit calculations. Orders are rejected if the account cannot cover the cost, and a backtest does not invent a final trade just to close an open position.
+The decision card shows the SMA candidate, Gemini’s explanation, the application checks and whether the result was held, rejected, queued or filled. Cash, equity, position and realized/unrealized P/L appear beside the saved history. The [AI design notes](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/docs/ai-design.md) explain the API, checks, execution rules and SQLite additions.
 
-Late data can correct the market chart, but it does not change a trade that already happened in the simulation. The lower chart preserves the candle and indicator values that were actually used for decisions. This avoids letting a later correction make an earlier result look better.
+## Chat, chart vision and voice
 
-## Backtesting and results
+The chatbot receives the selected account’s snapshot and a short conversation history. I can ask why the account stayed flat or how its cash and equity differ. It explains the data but has no trading tools.
 
-The backtest processes saved Yahoo observations in the order they were received. Revisions become available only when their recorded receipt is reached. Each run saves its settings, source, date range, and receipt cutoff. There is also a clearly labeled synthetic practice dataset for checking behavior without a live feed; those invented prices are kept out of the Yahoo market tables.
+The vision feature captures an actual PNG of the market chart and sends it to Gemini with the symbol, chart mode, capture time, SMA settings and account context. The interface shows the image that was sent and the model’s interpretation. The model is told to acknowledge uncertainty and any mismatch between the chart and account.
 
-In my demo, I changed **Units per buy to 5** and ran the strategy on saved AAPL history. That run used **18,664 recorded observations and 786 completed candles**, covering November 10–16, 2026. With SMA(3)/SMA(8), $10,000 starting cash, a $1 fee per fill, and 5 basis points of slippage, it produced **100 fills** and **$100 in fees**. Final cash and equity were **$9,843.40**, with a **$156.60 realized loss**, **$0 unrealized P/L**, and no open position. The return was **−1.57%**, and maximum drawdown was **1.57%**. The exact settings, receipt cutoff, and sample fills are in my [demo run evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/evidence/part-4.2/demo-run-proof.json).
+For voice, the browser sends microphone audio through FastAPI to Gemini Live and plays the streamed audio response. The session receives a fixed account snapshot, so reconnecting is how I refresh its context. I personally tested this in the browser: I spoke and heard Gemini reply. Ending the session releases the microphone. Audio is not stored by the application.
 
-An earlier one-unit verification run ended at $9,895.51 after 94 fills. That run used an earlier data cutoff, so it is separate from the five-unit run in my video. I kept its [original evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/evidence/part-4.2/run-proof.json) for comparison with the earlier checks.
+## What the checks showed
 
-That result shows how the strategy and execution assumptions behaved on this recorded sample. It does not show that the strategy will work on a different period or predict future returns. A positive result was not the goal; I wanted the calculations and trade history to be explainable.
+Codex’s live verification produced six Gemini decisions on an AAPL account using SMA(2)/SMA(3): five holds and one approved buy. A later Yahoo receipt filled one unit at **$350.119973**, with a **$1 fee**. Cash became **$9,648.88** and the position’s cost basis was **$351.12**. At the saved evidence snapshot, equity was **$9,998.76**, unrealized P/L was **−$1.24**, and realized P/L was **$0**. The [saved decision and fill evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/live-bot.json) includes the actual context, model responses, checks and receipt identity.
 
-## Verification
+The local verification passed **45 backend tests, 8 frontend unit tests and 11 browser tests**, plus the production build. The tests cover invalid model responses, wrong context or direction, stale data, changed controls, insufficient cash, duplicate decisions, later-receipt execution and known accounting results. Browser tests also cover missing-provider feedback, chat failure, chart PNG capture, microphone denial and microphone cleanup after a simulated audio-service disconnect. These mocked failures check application behavior; they do not establish provider availability.
 
-I reviewed the new code in VS Code and tried the Part 4.2 interface in the browser. After reviewing both, I approved committing and publishing this version on November 16, 2026.
+Separate live checks succeeded for Gemini chat, chart vision and audio. The automated audio check sent a synthesized spoken question through the actual application relay and received its transcription plus 17.26 seconds of spoken output. That transport check is separate from my own microphone confirmation. The [evidence log](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/evidence-log.md) links the responses, image, audio, test logs and installation record.
 
-Codex ran **27 backend tests, 8 frontend unit tests, and 5 browser tests**. The backend checks compare the batch and incremental SMAs with pandas, verify crossover timing, exclude unfinished candles, and check that future receipts do not rewrite earlier decisions. Other tests cover rejected orders, fees, late revisions, pending orders at the end of a backtest, and persistence without duplicate fills after restart.
+The workflow runs automated checks on pushes and pull requests with live AI disabled. A separate fresh installation of the uncommitted Part 4.3 source snapshot passed the same tests and build without my local key or working database. The exact submitted-commit checkout and Part 4.3 GitHub Actions result will be recorded after review and publication; I am not treating the older Part 4.2 CI run as proof of this version.
 
-One accounting check uses $1,000 starting cash, two units, a $1 fee per side, and 10 basis points of slippage. Buying from a $100 quote leaves $798.80 cash. A $110 mark produces $18.80 unrealized profit. Selling from a $110 quote leaves $1,017.58 cash and $17.58 realized profit. The automated test checks those amounts directly.
+## Process and changes along the way
 
-The browser tests cover creating a backtest, showing trades and account results, retaining the result after refresh, invalid settings, empty Yahoo history, feed outage, paper-account controls, and a narrow screen layout. An early refresh assertion failed because it compared two different text formats; the displayed amounts were unchanged. The assertion was corrected to compare rendered text consistently, and the browser suite passed.
+I started by asking Codex to continue the existing project with the Part 4.3 requirements. It archived the earlier report and added separate AI account controls so the original SMA accounts would keep their behavior. Codex generated the provider adapter, validation and audit code, interface, audio relay and tests. I chose the provider, approved the local key setup, tested the microphone, and reviewed the finished code and browser interface myself.
 
-I added a GitHub Actions workflow to run the backend tests, frontend tests/build, and browser tests on pushes and pull requests. The browser tests use a temporary database and disable Yahoo, keeping them repeatable and separate from the live-provider evidence. After I approved the code and browser interface, the Part 4.2 branch was pushed to GitHub. The [GitHub Actions run](https://github.com/treyfoerster41-creator/IST-402-Project-4/actions/runs/43910474072) passed all of these checks from a clean checkout on November 16, 2026. Codex also verified that the branch could be cloned without signing in.
+One check needed a different approach. The first generated speech file contained no audio frames, so a successful Live connection alone was not evidence of two-way speech. Codex inspected the file, regenerated a nonempty spoken question and repeated the check successfully. I kept that failed attempt in the evidence instead of calling it a pass. A live chat review also showed why the current SMA candidate and the actual recent AI decisions needed to be supplied separately; that context was added so the assistant can explain what really happened.
 
-## Remaining limitations
+## Limits
 
-These candles come from sampled quotes, not a complete exchange trade tape. Missing minutes remain gaps. The execution model does not reproduce liquidity, spread, partial fills, taxes, or market impact. Paper accounts can close candles on a clock tick, while a historical backtest advances its clock at recorded receipts; a sparse feed can therefore change decision timing.
+This demonstrates that the components work together and that checked decisions reach the simulated ledger. It does not show that adding an AI model makes the strategy profitable. The test history is short, Yahoo prices are sampled, and the execution model does not reproduce real liquidity or market impact. Model explanations can still be wrong, and API latency or outages can cause decisions to be skipped. Chart values may include later revisions, while trading inputs stay frozen. The application is for localhost use with one backend worker, not public deployment.
 
-A backtest uses at most the latest 50,000 receipts, with any truncation labeled. Charts show up to 500 points, while saved orders and fills remain available. Stopping a paper account freezes its state without forcing a sale. The AI decision and audio features belong to Part 4.3 and are not included yet.
+## Repository and video
 
-## Repository and demo
-
-- **GitHub repository:** [IST-402-Project-4](https://github.com/treyfoerster41-creator/IST-402-Project-4)
-- **Part 4.2 application commit:** [`3bd8073930d965bc2fde77cb1d6f073e51bc4639`](https://github.com/treyfoerster41-creator/IST-402-Project-4/commit/3bd8073930d965bc2fde77cb1d6f073e51bc4639) on the [Part 4.2 branch](https://github.com/treyfoerster41-creator/IST-402-Project-4/tree/codex/assignment4-part2).
-- **Part 4.2 demo video:** [Watch my Signal Desk walkthrough](https://psu.mediaspace.kaltura.com/media/t/1_b8wzer9g) (silent recording, about 1 minute 19 seconds). I recorded the updated interface myself and confirmed that this link works in a private browser on November 16, 2026.
-
-I will upload only this report to Canvas. The source code stays in GitHub, and the demo is hosted on Kaltura.
+- **Repository:** [IST-402-Project-4](https://github.com/treyfoerster41-creator/IST-402-Project-4)
+- **Part 4.3 branch:** `codex/assignment4-part3` — reviewed and approved for publication.
+- **Submitted application commit:** publication and exact-commit verification in progress.
+- **Part 4.3 demo/process video:** pending my new 30–60 second recording and accessible link. The older Part 4.2 video does not cover these features.
 
 ## Supporting documents
 
-- [README and startup instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/README.md)
-- [Strategy, accounting, and SQLite design](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/docs/strategy-design.md)
-- [Part 4.2 verification evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/evidence/part-4.2/evidence-log.md)
-- [GitHub Actions workflow](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/.github/workflows/checks.yml)
-- [Agent instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/AGENTS.md)
-- [AI-use disclosure](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/AI-USE.md)
-- [Archived Part 4.1 report](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part2/docs/assignment-4-part-1-report-archive.md)
+- [README and startup instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/README.md)
+- [AI data flow and SQLite schema](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/docs/ai-design.md)
+- [Verification and process evidence](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/evidence/part-4.3/evidence-log.md)
+- [GitHub Actions workflow](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/.github/workflows/checks.yml)
+- [Agent instructions](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/AGENTS.md) and [AI-use disclosure](https://github.com/treyfoerster41-creator/IST-402-Project-4/blob/codex/assignment4-part3/AI-USE.md)
+
+I will upload only report.md to Canvas after the pending commit and video items are complete. The source code and supporting evidence stay in GitHub.

@@ -38,3 +38,8 @@ The yfinance dependency is pinned to 1.8.0. `listen_quotes` uses its subscribed 
 Twelve backend tests and five frontend replay tests cover the original behaviors plus a journal exceeding 10,000 receipts, the next-minute volume correction caused by late data, recovery after a materialization gap, clean upstream closure, selected-symbol staleness and replay-time completion. The browser’s latest-minute OHLC/volume/completion text provides an accessible summary of the canvas chart. Real-provider checks remain distinct from synthetic tests.
 
 BTC-USD volume is deliberately unknown because its provider counter semantics have not been validated as cumulative session volume. Equity volume remains a qualified observed counter difference; raw provider fields are preserved.
+
+
+## Part 4.3 extension
+
+The cumulative AI implementation, additive SQLite schema, decision checks and audio flow are in [AI design](ai-design.md). Part 4.2 accounting remains authoritative. AI accounts use a separate controller and share the existing journal and simulated order/fill ledger. Chat, vision and audio are read-only explanations.

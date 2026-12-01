@@ -37,7 +37,7 @@ test('invalid SMA, empty Yahoo history, and provider outage stay understandable'
   await page.getByRole('button',{name:'Run backtest',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('No saved Yahoo observations');
   await page.getByRole('button',{name:'Simulate feed outage'}).click();
-  await expect(page.locator('.status')).toContainText('unavailable');
+  await expect(page.locator('.intro .status')).toContainText('unavailable');
   await page.getByRole('button',{name:'Recorded replay',exact:true}).click();
   await expect(page.getByText(/No saved observations for this instrument yet/)).toBeVisible();
   await page.getByLabel('Backtest data').selectOption('practice');

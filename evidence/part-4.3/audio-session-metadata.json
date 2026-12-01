@@ -1,0 +1,42 @@
+[
+  {
+    "id": "e427c674-2ed3-4906-a114-8265e48a3fcd",
+    "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+    "started_ms": 1796149708483,
+    "ended_ms": 1796149718945,
+    "status": "ended",
+    "input_bytes": 310400,
+    "output_bytes": 984000,
+    "detail": "Client ended the session"
+  },
+  {
+    "id": "095b6eb9-714c-4df7-b6c5-c2d787cb2844",
+    "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+    "started_ms": 1796149695884,
+    "ended_ms": 1796149701755,
+    "status": "ended",
+    "input_bytes": 176000,
+    "output_bytes": 0,
+    "detail": "Client ended the session"
+  },
+  {
+    "id": "44433370-34ff-40c2-ae70-54742cc225c2",
+    "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+    "started_ms": 1796149631730,
+    "ended_ms": 1796149654603,
+    "status": "ended",
+    "input_bytes": 117478,
+    "output_bytes": 828480,
+    "detail": "Client ended the session"
+  },
+  {
+    "id": "4c47a15e-5143-4f8c-93ff-8fb83f808ace",
+    "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+    "started_ms": 1796149512294,
+    "ended_ms": 1796149552680,
+    "status": "ended",
+    "input_bytes": 0,
+    "output_bytes": 0,
+    "detail": "Client ended the session"
+  }
+]

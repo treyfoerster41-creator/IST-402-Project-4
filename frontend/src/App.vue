@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import StrategyDesk from './StrategyDesk.vue';
+import AIDesk from './AIDesk.vue';
 import ChartToolbar from './ChartToolbar.vue';
 import { crossoverMarkers as signalMarkers, showRecentCandles } from './chartPresentation.js';
 import { indicators } from './indicators.js';
@@ -8,6 +9,17 @@ import { buildReplayBars } from './replay.js';
 import { createChart, CandlestickSeries, HistogramSeries, LineSeries, createSeriesMarkers, ColorType } from 'lightweight-charts';
 
 const symbol = ref('AAPL');
+const strategySettings = ref(null);
+function captureChart() {
+  if (!chart || !visibleBars.value.length) throw Error('Wait for market candles before capturing the chart.');
+  const source = chart.takeScreenshot();
+  const canvas = document.createElement('canvas');
+  const scale = Math.min(1, 1440 / source.width);
+  canvas.width = Math.round(source.width * scale); canvas.height = Math.round(source.height * scale);
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  const range = chart.timeScale().getVisibleRange();
+  return {image:canvas.toDataURL('image/png'),symbol:symbol.value,mode:mode.value,captured_ms:Date.now(),fast:fastWindow.value,slow:slowWindow.value,first_time:range?Math.floor(Number(range.from)):null,last_time:range?Math.floor(Number(range.to)):null};
+}
 const fastWindow = ref(3), slowWindow = ref(8);
 const indicatorRows = ref([]);
 const mode = ref('live');
@@ -183,7 +195,8 @@ onBeforeUnmount(() => {
 <p class="candle-guide">Candle body: open to close · Wick: sampled high and low · Scroll to zoom, drag to explore</p>
 <div v-if="lastBar" class="bar-summary">Latest minute · O {{lastBar.open.toFixed(2)}} / H {{lastBar.high.toFixed(2)}} / L {{lastBar.low.toFixed(2)}} / C {{lastBar.close.toFixed(2)}} · Observed volume: {{lastBar.volume_known ? lastBar.volume.toLocaleString() : 'unknown'}} · {{lastBar.complete ? 'elapsed / revisable' : 'provisional'}}</div><p v-if="!latest" class="empty">Waiting for recorded or live Yahoo observations. No synthetic prices are displayed.</p></section>
 <div class="indicator-summary" data-testid="indicator-summary"><span class="fast-text">SMA {{fastWindow}}: {{indicatorRows.at(-1)?.fast?.toFixed(4)??'warming up'}}</span><span class="slow-text">SMA {{slowWindow}}: {{indicatorRows.at(-1)?.slow?.toFixed(4)??'warming up'}}</span><span>Completed candles only · latest revised chart values</span></div>
-<StrategyDesk :symbol="symbol" v-model:fast="fastWindow" v-model:slow="slowWindow" />
+<StrategyDesk :symbol="symbol" v-model:fast="fastWindow" v-model:slow="slowWindow" @settings="strategySettings=$event" />
+<AIDesk :symbol="symbol" :settings="strategySettings" :capture-chart="captureChart" />
 <section class="details"><article><h2>Know what you’re seeing</h2><p><b>Source:</b> Yahoo Finance via yfinance WebSocket → FastAPI → SQLite → browser WebSocket.</p><p>{{data?.feed.detail||'Connecting to the local backend…'}}</p><p>Quote samples are not a complete trade tape. Volume shows nonnegative changes in reported daily cumulative volume; the first sample and missing/reset values are unknown. Gaps remain gaps. BTC-USD volume is unknown because its counter semantics have not been validated.</p><p>Current minute is provisional. An elapsed candle is closed by time but may still receive late observations or revisions. Visible candle: {{lastBar ? (lastBar.complete ? 'elapsed / revisable' : 'provisional') : 'no candle'}}. Source time: {{latest?new Date(latest.source_ms).toISOString():'—'}}.</p><a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noreferrer">Charts by TradingView Lightweight Charts</a></article><article><h2>Feed resilience</h2><p>Pause the upstream connection to demonstrate an unavailable feed. Saved observations remain available for replay. Controls affect this local server.</p><div class="buttons"><button @click="control('pause')">Simulate feed outage</button><button @click="control('resume')">Reconnect Yahoo</button></div><p>Browser connection: {{transport}}. Stale means no observations for this instrument for 30 seconds. Source age can be older than receipt age.</p><p>Identity: {{latest?.identity||'—'}}<br>Revision: {{latest?.revision||'—'}} · Receipt #{{latest?.seq||'—'}}</p></article></section>
 <footer>Local classroom workstation · All orders, fills, and accounts are simulated.</footer></main>
 </template>

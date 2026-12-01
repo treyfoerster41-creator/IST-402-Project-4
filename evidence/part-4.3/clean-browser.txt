@@ -1,0 +1,54 @@
+
+> market-workstation@0.1.0 test:browser
+> playwright test
+
+[WebServer] INFO:     Started server process [56030]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8005 (Press CTRL+C to quit)
+[WebServer] (node:56062) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:56064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] INFO:     127.0.0.1:53776 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:53792 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   1 e2e/ai.spec.js:9:1 › AI account is persistent, isolated from SMA trading, and reports missing provider (826ms)
+[WebServer] INFO:     127.0.0.1:53812 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   2 e2e/ai.spec.js:23:1 › real local API refuses unsafe decision and chat without a provider (363ms)
+[WebServer] INFO:     127.0.0.1:53840 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   3 e2e/ai.spec.js:34:1 › mocked chat displays context and unavailable-service error (488ms)
+[WebServer] INFO:     127.0.0.1:53870 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   4 e2e/ai.spec.js:46:1 › microphone denial is visible and connecting state is cleared (626ms)
+[WebServer] INFO:     127.0.0.1:53889 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   5 e2e/ai.spec.js:56:1 › actual chart PNG is passed to the mocked vision endpoint (436ms)
+[WebServer] INFO:     127.0.0.1:53920 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   6 e2e/ai.spec.js:74:1 › mocked live audio failure releases microphone tracks and allows reconnect (708ms)
+[WebServer] INFO:     127.0.0.1:53941 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:53963 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   7 e2e/workstation.spec.js:3:1 › practice backtest displays indicators, accounting, trades and persists after refresh (685ms)
+[WebServer] INFO:     127.0.0.1:53982 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   8 e2e/workstation.spec.js:30:1 › invalid SMA, empty Yahoo history, and provider outage stay understandable (504ms)
+[WebServer] INFO:     127.0.0.1:54009 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+[WebServer] INFO:     127.0.0.1:54029 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓   9 e2e/workstation.spec.js:48:1 › paper account starts without fabricated trades, survives refresh, and stops (537ms)
+  ✓  10 e2e/workstation.spec.js:62:1 › server rejects invalid settings without saving a run (33ms)
+[WebServer] INFO:     127.0.0.1:54055 - "WebSocket /api/ws/AAPL" [accepted]
+[WebServer] INFO:     connection open
+  ✓  11 e2e/workstation.spec.js:67:1 › mobile layout keeps controls usable without page overflow (273ms)
+
+  11 passed (9.0s)

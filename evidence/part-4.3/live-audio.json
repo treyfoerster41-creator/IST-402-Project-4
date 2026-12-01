@@ -1,0 +1,108 @@
+{
+  "observed_at": "2026-12-01T18:27:11.718455+00:00",
+  "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+  "input_kind": "Synthesized spoken question from macOS say; not a human microphone test",
+  "question": "What is the difference between cash and equity in my simulated account?",
+  "input_bytes": 117478,
+  "events": [
+    {
+      "type": "transcript",
+      "role": "you",
+      "text": "What is the difference between cash and equity in my simulated account?"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": "In your simulated account "
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": "at the snapshot"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " time, cash"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " is the uninvested"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " money available at 9,648.88."
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " Equity"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " represents"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " the total"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " value"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " of your account,"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " which is 9,998.77,"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " combining"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " your cash"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " and the current market"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " value of your"
+    },
+    {
+      "type": "transcript",
+      "role": "model",
+      "text": " AAPL position."
+    },
+    {
+      "type": "turn_complete"
+    }
+  ],
+  "setup": {
+    "type": "ready",
+    "session_id": "44433370-34ff-40c2-ae70-54742cc225c2",
+    "model": "gemini-3.8-live",
+    "captured_ms": 1796149631728,
+    "symbol": "AAPL",
+    "limit_seconds": 120
+  },
+  "output_bytes": 828480,
+  "output_seconds": 17.26,
+  "passed_audio_roundtrip": true
+}

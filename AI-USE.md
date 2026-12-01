@@ -20,3 +20,14 @@ A key design choice was to backtest the observation journal in arrival order and
 I have kept the report in my own first-person voice while crediting Codex for its implementation and automated checks. I reviewed the new Part 4.2 code in VS Code and accepted the browser application on November 16, 2026, then authorized publication and verification. I recorded my own silent Part 4.2 walkthrough, uploaded it to [Kaltura](https://psu.mediaspace.kaltura.com/media/t/1_b8wzer9g), and confirmed the link works in a private browser. Codex reviewed the local recording and matched the five-unit result to the saved run.
 
 After reviewing screenshots, I asked about the crowded BUY/SELL labels and the strategy controls. Codex refined the charts with small crossover arrows, a legend, a closer initial candle view and view controls, and added plain-language help for the simulation settings.
+
+
+## Part 4.3 — December 1, 2026
+
+I asked Codex to continue the existing workstation with the Part 4.3 requirements. I selected Gemini and approved reusing the backend key already stored in Assignment 3. Codex copied it into the ignored local .env without printing it. No new packages or subagents were used for this part. The earlier statement about no credentials being copied describes Part 4.1, before this approval.
+
+Codex generated the provider adapter, checked-decision API/worker, SQLite additions, Vue AI panel, chart capture, audio relay/AudioWorklet, tests and documentation. It read official Gemini documentation, ran mocked and browser checks, and exercised the real Yahoo/Gemini path. I confirmed that I spoke through the browser microphone and heard Gemini reply. On December 1, I also confirmed that I reviewed the Part 4.3 code and browser interface and authorized committing, pushing and verification.
+
+One revised approach involved the audio test: the first macOS speech fixture was empty, so a successful Live connection could not establish two-way speech. Codex checked the sample count, regenerated nonempty speech with access to the local speech service, and then observed input transcription plus streamed spoken output through the actual app relay. That generated-input test is separate from my microphone confirmation. Another live review showed that the assistant needed the actual recent checked decisions as well as the current SMA candidate; that context was added to keep those two concepts distinct.
+
+The final report uses first person because it is my project report, but generated code, agent-run evidence, personal checks and remaining work are identified separately. I have reviewed the complete new code and interface. I still need to record the Part 4.3 combined demo/process video.

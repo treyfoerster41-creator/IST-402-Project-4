@@ -17,6 +17,9 @@ from .store import initialize, ingest, records, stored_candles, recover_material
 
 from .trading import router as trading_router, initialize_trading, account_worker
 
+from . import ai
+from .live_audio import router as audio_router
+
 state = {'status':'connecting','detail':'Waiting for Yahoo Finance','last_received_ms':None}
 paused = False
 
@@ -73,7 +76,9 @@ async def lifespan(app):
     initialize()
     recover_materialized()
     initialize_trading()
-    tasks = [asyncio.create_task(account_worker())]
+    ai.feed_status = lambda: dict(state, status='unavailable') if paused else dict(state)
+    ai.initialize_ai()
+    tasks = [asyncio.create_task(account_worker()), asyncio.create_task(ai.bot_worker())]
     if os.environ.get('MARKET_FEED_DISABLED') == '1':
         state.update(status='unavailable', detail='Yahoo disabled for deterministic offline tests')
     else:
@@ -89,6 +94,8 @@ async def lifespan(app):
 
 app=FastAPI(lifespan=lifespan)
 app.include_router(trading_router)
+app.include_router(ai.router)
+app.include_router(audio_router)
 
 def snapshot(symbol):
     rows=records(symbol)

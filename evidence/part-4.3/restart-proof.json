@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-01T18:38:38.361Z",
+  "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+  "automation_paused": true,
+  "saved_fills_unchanged": true,
+  "fills": [
+    {
+      "id": 1,
+      "order_id": 1,
+      "side": "buy",
+      "quantity": "1.0",
+      "price": "350.119973",
+      "gross": "350.12",
+      "fee": "1.00",
+      "realized": "0",
+      "source_ms": 1796149444000,
+      "received_ms": 1796149445225,
+      "receipt_seq": 172189,
+      "cash_after": "9648.88",
+      "position_after": "1.0"
+    }
+  ],
+  "context_has_checked_decisions": true
+}

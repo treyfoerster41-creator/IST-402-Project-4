@@ -69,6 +69,11 @@ class Engine:
     def advance(self, now_ms, trade=True):
         s = self.s
         s['clock_ms'] = max(s['clock_ms'], int(now_ms))
+        if s['pending'] is not None:
+            pending = s['orders'][s['pending']]
+            if pending.get('expires_ms') and s['clock_ms'] > pending['expires_ms']:
+                pending.update(status='cancelled', reason='AI order expired before a fresh quote arrived')
+                s['pending'] = None
         matured = sorted(int(t) for t in s['open_bars'] if (int(t) + 60) * 1000 <= s['clock_ms'])
         for t in matured:
             slots = s['open_bars'].pop(str(t))
@@ -90,7 +95,7 @@ class Engine:
             point = dict(time=t, open=prices[0], high=max(prices), low=min(prices), close=close,
                          fast=f, slow=l, crossover=direction, available_ms=s['clock_ms'], as_of_seq=s['last_seq'])
             s['points'] = (s['points'] + [point])[-500:]
-            if direction and trade:
+            if direction and trade and self.config.get('controller', 'sma') == 'sma':
                 self.signal(direction, point)
             self.record_equity(t)
 
@@ -120,6 +125,13 @@ class Engine:
         order = s['orders'][s['pending']]
         if row['seq'] <= order['decision_seq'] or row['source_ms'] < (order['signal_time'] + 60) * 1000:
             return
+        if order.get('ai_decision_id'):
+            if row['received_ms'] > order['expires_ms']:
+                order.update(status='cancelled', reason='AI order expired before a fresh quote arrived')
+                s['pending'] = None
+                return
+            if row['source_ms'] < order['decision_ms'] or not 0 <= row['received_ms'] - row['source_ms'] <= 30000:
+                return
         qty = decimal(order['quantity'])
         adjustment = decimal(self.config['slippage_bps']) / 10000
         price = (decimal(row['price']) * (1 + adjustment if order['side'] == 'buy' else 1 - adjustment)).quantize(Decimal('.000001'), rounding=ROUND_HALF_UP)

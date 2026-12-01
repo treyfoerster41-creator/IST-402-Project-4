@@ -1,0 +1,133 @@
+{
+  "kind": "Fresh installation of uncommitted Part 4.3 working-tree snapshot over a separate clone; not yet the submitted-commit checkout",
+  "base_commit": "a939e22693c9765992e3c09652acc608a371dfba",
+  "checkout": "/var/folders/m2/rg5c472n121g_jvl3rgfpkvc0000gn/T/assignment4-part3-clean-5p87cct3/checkout",
+  "no_env_or_working_database_copied": true,
+  "code_sha256": {
+    "backend/ai.py": "e088bd465af95bf8a14d2a9720d78367b7d2a93ec59f9dc432bb5b0aab0b788b",
+    "backend/ai_provider.py": "c8b24ac354f66c55c635c71f5c1a597a0278dbeb534dd09be5a023fe24c11fd1",
+    "backend/live_audio.py": "1d1c3024da3beea70b100e343deeb158ff590c4a2b19b57ab9e752c51369a683",
+    "backend/tests/test_ai.py": "02d2f9ed9298334666acc2f6502ab24ad139f81205cfaa889143fffff2cf71ef",
+    "frontend/e2e/ai.spec.js": "8395e3423cb13b00344518d67f6d32ab46f0cb169311b5c6879ec68a8ad56bca",
+    "frontend/public/pcm-worklet.js": "77ca2137866128962ccc6436029014de2445319a78e423bd1a80916364ef072c",
+    "frontend/src/AIDesk.vue": "20ffec7e479f82053c6a98236cadea7c36db9f3b232b3a704b344aa3cfc0f42e",
+    "frontend/src/AnswerText.vue": "1975b9749c53d0071d23151c69904768e7fcb813a7281b77b11b7f0722250bfb",
+    "frontend/src/liveVoice.js": "b42cee559913136e07206d5b51331bf92c3ba5dd2da568bab3ccf07d55ae1a85",
+    ".github/workflows/checks.yml": "ab7c45c5f73c8c527ed4c20aa9ea9a2294d9b75d2f8c950ed43c415b9e2ed935",
+    "backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/main.py": "6be1e19908804d3cb84a48051bc6ccf617adf41b60ed27665312667f1ce0fc1d",
+    "backend/requirements.txt": "188de93cd919910664afe330bbed1a523725f4636d9070bf2657974e9636aa8d",
+    "backend/store.py": "bc081859945d6d0159a0cfc90598582f2000fb050973736bbd4b44c45768e2d9",
+    "backend/strategy.py": "7cdafa6e48679ef8e6272fe8e1aaded8910e6bc4dafdcd9ba6ae436a35238178",
+    "backend/tests/e2e_server.py": "83dcc3b42f6b27f1341085521d9f667d15a854a1804b14aa76045333569a797b",
+    "backend/tests/fixtures/practice-quotes.json": "46cf2d9f9c266d97837655a031e2f1729fedd7ad43973efdd402d1b9100b7831",
+    "backend/tests/fixtures/sma-reference.json": "1367660c2d0c082707631bf302525b129422f4c6c81726575937669d28a7ba53",
+    "backend/tests/test_api.py": "efe8df03dccd2bc3341b53b2b70e4cae3f2b7c69a0454e5826f50ba27fc90833",
+    "backend/tests/test_store.py": "861181c9af6ee24f8d2e6dbd16b712cde152e9433685047b0c2dc10d72d3dcf7",
+    "backend/tests/test_strategy.py": "c7f8bb873cf47a883e4cd04e2265856ca5a8005450a4530b865c271ad68c937b",
+    "backend/trading.py": "38d5c24d380e7dee008d993fed3dbb46bc25a3338aed1b150c75ea35c51ba226",
+    "frontend/e2e/workstation.spec.js": "14677eed4b83ea2703d802a7bf06e73dffbfebaa192bc8f26d1f3e14ba0de772",
+    "frontend/package-lock.json": "7a7fe1cec46e07df583bdf962e1f7bc79cc751d0c5f28608bc38852dd4cba8a5",
+    "frontend/package.json": "5ff34e402fdc7742a572581f794719692cb41a92845f60ae670aeb8c80b73894",
+    "frontend/playwright.config.js": "5834bb485d2ce1e287a1846c52a78847ac4157a2b50428efdfdbbc5e33bdd093",
+    "frontend/src/App.vue": "8d94077e8d65402511bbbbcf4b77a223312b1cdf6b1e14175da2c0068edcc608",
+    "frontend/src/ChartToolbar.vue": "0844a888c70888682fedca317e269a5b2613a583bd80da553dffd9d1384238aa",
+    "frontend/src/StrategyDesk.vue": "97baa0e18c81f8b68bcb04a2daf10eecee3d37767276913febb424c9de51b27b",
+    "frontend/src/chartPresentation.js": "f3b2be191bc5cd78d91a2dfd4e1c2c68d9fd1f139c4d8f3061047819fb778592",
+    "frontend/src/indicators.js": "4aedde8384a73bb42500e597ab313ff601891dd432dc12b5c4858a8db9ac44cc",
+    "frontend/src/main.js": "4e84738ed1cf79f429a306e85b8247869ddad9dc3935ddf615c8a912e2638657",
+    "frontend/src/replay.js": "91950f196baa22a6e7b5779f29d2b01d3c853a637cd3f6f489ba61d633cf2709",
+    "frontend/src/style.css": "b1dab83f7d7b1abbe8b9c3d7ca6cf760d986e7b88f6fa261480dce91e18689aa",
+    "frontend/tests/indicators.test.js": "bece25cb3f63f658571d50455af457340a84bda92a0b425594536acc6d36a68c",
+    "frontend/tests/replay.test.js": "0604c7383a73575300e1a061c56099e20f845635c64a0e27ca51d319e1a483f4",
+    "frontend/vite.config.js": "5f204c398666fc524c4c5b35f96c205520ad565134fc2949940bd19e1f62ae40"
+  },
+  "commands": [
+    {
+      "name": "venv",
+      "command": [
+        "/Users/treyfoerster/IST 402/Assignment 4/.venv/bin/python",
+        "-m",
+        "venv",
+        ".venv"
+      ],
+      "exit_code": 0,
+      "seconds": 1.71
+    },
+    {
+      "name": "pip",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "-r",
+        "backend/requirements.txt"
+      ],
+      "exit_code": 0,
+      "seconds": 10.13
+    },
+    {
+      "name": "npm",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "ci"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4
+    },
+    {
+      "name": "backend",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "backend/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 12.05
+    },
+    {
+      "name": "frontend",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.24
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 1.53
+    },
+    {
+      "name": "browser",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test:browser"
+      ],
+      "exit_code": 0,
+      "seconds": 9.71
+    }
+  ],
+  "final_ui_recheck": "Build and all browser checks rerun after adding saved-decision inspection."
+}

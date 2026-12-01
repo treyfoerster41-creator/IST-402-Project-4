@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-01T18:25:12.286029+00:00",
+  "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+  "input_kind": "Synthesized spoken question from macOS say; not a human microphone test",
+  "question": "What is the difference between cash and equity in my simulated account?",
+  "input_bytes": 0,
+  "events": [],
+  "setup": {
+    "type": "ready",
+    "session_id": "4c47a15e-5143-4f8c-93ff-8fb83f808ace",
+    "model": "gemini-3.8-live",
+    "captured_ms": 1796149512293,
+    "symbol": "AAPL",
+    "limit_seconds": 120
+  },
+  "error": "",
+  "output_bytes": 0,
+  "output_seconds": 0.0,
+  "passed_audio_roundtrip": false
+}

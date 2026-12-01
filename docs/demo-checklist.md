@@ -1,14 +1,15 @@
-# Part 4.2 demo — one 45–60 second video
+# Part 4.3 combined demonstration and process screencast
 
-Use the running dashboard with AAPL selected. Have the saved Yahoo backtest selected in **Saved runs** so the result and trade table are ready. A live market is useful for the upper chart but is not required to rerun recorded history.
+Target 55–60 seconds. The report/evidence log contains the detailed process account, so no separate process video is required. Use the new Part 4.3 features; the old Kaltura video only covers Part 4.2.
 
-1. **0–12 seconds:** Show the price chart and the gold/blue SMA lines. Say: “I added two moving averages and crossover signals. Only completed candles count.”
-2. **12–25 seconds:** Show the strategy settings, choose Saved Yahoo history, and click Run backtest. Say: “This replays my recorded Yahoo observations in receipt order. Orders fill on a later quote with fees and slippage.”
-3. **25–42 seconds:** Show cash, position, realized/unrealized P/L, equity chart and Orders & fills. Say: “The account tracks each fill and its effect on cash and profit. This result is for the recorded sample, not a prediction.”
-4. **42–55 seconds:** Refresh and show the saved result remains, then briefly show the passing GitHub Actions run once published. Say: “The results persist in SQLite. I checked the moving averages against pandas and tested the accounting against a known example.”
+Before recording: keep both servers running, select the saved AI account, make sure Yahoo is live, and have a completed decision/fill visible. Generate chat and chart answers in advance if API latency would use most of the recording. Keep the microphone available and system/tab audio captured so the spoken reply is audible. Do not show .env or a credential page.
 
-The chosen test can lose money; profitability is not required. If using Synthetic accounting practice instead, explicitly call it invented test data and do not describe it as Yahoo history. Record a new Part 4.2 video and check its link without signing in. Add that link and the reviewed application commit to report.md. Submit only report.md to Canvas.
+1. **0–8 seconds:** show live Yahoo candles, source/receipt age and the two SMAs.
+2. **8–23 seconds:** scroll to the AI account. Show candidate → model decision → checked order/fill and account cash/position/P&L. Expand the decision inputs briefly so the market/account snapshot and checks are visible. Use Decision to inspect to select the saved BUY / filled decision if the latest decision is hold.
+3. **23–36 seconds:** show the grounded chat answer, then the chart PNG preview and its live Gemini interpretation. The screenshot is the actual image sent to the vision model.
+4. **36–52 seconds:** click Connect voice, ask “What is my position?” and capture the spoken response/transcript. Click End voice.
+5. **52–60 seconds:** briefly show the verification/evidence log in VS Code with the process note and passing test totals. Keep the local API key out of view.
 
-## Selected recording — November 16, 2026
+A voice question is part of the required live-audio feature even if the rest of the recording has no narration. Avoid promising that a new crossover will appear during a one-minute recording; saved checked decisions provide the auditable outcome.
 
-I recorded a silent walkthrough with my cursor visible, changed Units per buy to 5, ran the saved-Yahoo backtest, and showed its account results, charts, orders/fills and execution assumptions. I selected the original 79.465-second recording and confirmed [the Kaltura link](https://psu.mediaspace.kaltura.com/media/t/1_b8wzer9g) in a private browser. This is the selected video; the shorter script above is the original recording plan. See [video verification](../evidence/part-4.2/video-verification.json) and [the demo run](../evidence/part-4.2/demo-run-proof.json).
+After recording: upload one video, check its link in a private browser, and supply the link. Replace the report's pending video/commit fields only with verified values. Submit only report.md to Canvas.

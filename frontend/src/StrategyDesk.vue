@@ -4,10 +4,12 @@ import ChartToolbar from './ChartToolbar.vue';
 import { crossoverMarkers, showRecentCandles } from './chartPresentation.js';
 import { createChart, CandlestickSeries, LineSeries, ColorType, createSeriesMarkers } from 'lightweight-charts';
 const props = defineProps({ symbol: String });
+const emit = defineEmits(['settings']);
 const fast = defineModel('fast', { default: 3 });
 const slow = defineModel('slow', { default: 8 });
 const source = ref('yahoo');
 const cash = ref(10000), quantity = ref(1), fee = ref(1), slippage = ref(5);
+watch([fast, slow, cash, quantity, fee, slippage], () => emit('settings', {fast:fast.value, slow:slow.value, cash:cash.value, quantity:quantity.value, fee:fee.value, slippage_bps:slippage.value}), {immediate:true});
 const runs = ref([]), run = ref(null), selected = ref('');
 const busy = ref(false), error = ref('');
 const plot = ref(null), equityPlot = ref(null);
@@ -116,7 +118,7 @@ onBeforeUnmount(() => { disposed = true; ++version; clearInterval(poll); chart?.
   <p v-if="error" role="alert" class="warning">{{error}}</p>
   <div class="saved-runs"><label>Saved runs<select aria-label="Saved runs" :value="selected" @change="showRun($event.target.value)" :disabled="busy || !runs.length"><option value="" disabled>Choose a saved simulation</option><option v-for="r in runs" :key="r.id" :value="r.id">{{r.mode==='paper'?'Paper account':'Backtest'}} · {{r.source==='practice'?'Practice':r.symbol}} · {{date(r.created_ms)}}</option></select></label><button v-if="run?.status==='running'" :disabled="busy" @click="stop">Stop paper account</button></div>
   <template v-if="run">
-    <div class="run-context" data-testid="run-context"><b>{{run.mode==='paper'?'Paper account':'Historical backtest'}} · {{run.symbol}} · {{run.status}}</b><span>{{run.source==='practice'?'SYNTHETIC PRACTICE · invented prices': 'YAHOO RECORDINGS · real saved observations'}}</span><p>{{run.closed_count}} closed candles · SMA {{run.config.fast}} / {{run.config.slow}} · Initial cash {{usd(run.config.cash)}} · {{run.config.quantity}} units · {{usd(run.config.fee)}} per fill · {{run.config.slippage_bps}} bps slippage</p><p>{{run.mode==='paper'?'Collecting new receipts after account creation. Open positions and pending orders remain visible during a feed outage.':'Receipt window: '+date(run.metadata.first_received_ms)+' → '+date(run.metadata.last_received_ms)}} · Input receipts: {{run.metadata.input_count}} · Cutoff #{{run.metadata.cutoff_seq??'—'}}</p></div>
+    <div class="run-context" data-testid="run-context"><b>{{run.config.controller==='ai'?'AI paper account':run.mode==='paper'?'Paper account':'Historical backtest'}} · {{run.symbol}} · {{run.status}}</b><span>{{run.source==='practice'?'SYNTHETIC PRACTICE · invented prices': 'YAHOO RECORDINGS · real saved observations'}}</span><p>{{run.closed_count}} closed candles · SMA {{run.config.fast}} / {{run.config.slow}} · Initial cash {{usd(run.config.cash)}} · {{run.config.quantity}} units · {{usd(run.config.fee)}} per fill · {{run.config.slippage_bps}} bps slippage</p><p>{{run.mode==='paper'?'Collecting new receipts after account creation. Open positions and pending orders remain visible during a feed outage.':'Receipt window: '+date(run.metadata.first_received_ms)+' → '+date(run.metadata.last_received_ms)}} · Input receipts: {{run.metadata.input_count}} · Cutoff #{{run.metadata.cutoff_seq??'—'}}</p></div>
     <div class="account-metrics" data-testid="account-metrics">
       <div><small>ACCOUNT EQUITY</small><strong>{{usd(run.totals.equity)}}</strong><span>{{run.totals.return_pct.toFixed(2)}}% total return</span></div>
       <div><small>CASH</small><strong>{{usd(run.totals.cash)}}</strong><span>{{usd(run.totals.fees)}} total fees</span></div>

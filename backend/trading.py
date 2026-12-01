@@ -89,8 +89,9 @@ def present(row):
                 pending=state['pending'] is not None, clock_ms=state['clock_ms'])
 
 
-def create_run(request, path=DB):
+def create_run(request, path=DB, *, controller='sma'):
     config = request.model_dump()
+    config['controller'] = controller
     with LOCK:
         if request.source == 'practice':
             fixture = json.loads(PRACTICE.read_text())

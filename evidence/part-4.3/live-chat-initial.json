@@ -1,0 +1,350 @@
+{
+  "observed_at": "2026-12-01T18:24:36.778Z",
+  "http_status": 200,
+  "id": "fa02ebd5-8853-4081-871b-e0db9d22b2e5",
+  "kind": "chat",
+  "context": {
+    "context_id": "192ecd49-c8bb-44db-be43-da0b9b857d29",
+    "captured_ms": 1796149475413,
+    "simulated": true,
+    "run_id": "856d1a1f-646e-4f4c-97bc-0f5a86ec0c1d",
+    "mode": "paper",
+    "status": "running",
+    "symbol": "AAPL",
+    "source": "Saved Yahoo Finance WebSocket observations, replayed in receipt order",
+    "feed": {
+      "status": "live",
+      "detail": "Receiving Yahoo Finance observations",
+      "last_received_ms": 1796149474933
+    },
+    "config": {
+      "mode": "paper",
+      "source": "yahoo",
+      "symbol": "AAPL",
+      "fast": 2,
+      "slow": 3,
+      "cash": 10000,
+      "quantity": 1,
+      "fee": 1,
+      "slippage_bps": 5,
+      "controller": "ai"
+    },
+    "receipt_cutoff": 172252,
+    "latest_observation": {
+      "seq": 172252,
+      "identity": "yahoo:AAPL:1796149473000",
+      "revision": 1,
+      "source_ms": 1796149473000,
+      "received_ms": 1796149473953,
+      "price": 349.89
+    },
+    "source_age_ms": 2413,
+    "receipt_age_ms": 1460,
+    "completed_candles": [
+      {
+        "time": 1796145300,
+        "open": 350.55,
+        "high": 350.58,
+        "low": 350.4789,
+        "close": 350.58,
+        "fast": 350.6200500000002,
+        "slow": 350.6633666666669,
+        "crossover": null,
+        "available_ms": 1796145360708,
+        "as_of_seq": 171059
+      },
+      {
+        "time": 1796145360,
+        "open": 350.56,
+        "high": 350.6,
+        "low": 350.56,
+        "close": 350.6,
+        "fast": 350.59000000000015,
+        "slow": 350.61336666666693,
+        "crossover": null,
+        "available_ms": 1796145567065,
+        "as_of_seq": 171083
+      },
+      {
+        "time": 1796145540,
+        "open": 350.54,
+        "high": 350.56,
+        "low": 350.51,
+        "close": 350.52,
+        "fast": 350.5600000000002,
+        "slow": 350.5666666666669,
+        "crossover": null,
+        "available_ms": 1796145601040,
+        "as_of_seq": 171156
+      },
+      {
+        "time": 1796145600,
+        "open": 350.5,
+        "high": 350.5,
+        "low": 350.45,
+        "close": 350.5,
+        "fast": 350.51000000000016,
+        "slow": 350.54000000000025,
+        "crossover": null,
+        "available_ms": 1796145820091,
+        "as_of_seq": 171170
+      },
+      {
+        "time": 1796145780,
+        "open": 350.68,
+        "high": 350.6982,
+        "low": 350.66,
+        "close": 350.66,
+        "fast": 350.58000000000015,
+        "slow": 350.56000000000023,
+        "crossover": "buy",
+        "available_ms": 1796145840183,
+        "as_of_seq": 171214
+      },
+      {
+        "time": 1796145840,
+        "open": 350.66,
+        "high": 350.66,
+        "low": 350.62,
+        "close": 350.645,
+        "fast": 350.65250000000015,
+        "slow": 350.6016666666669,
+        "crossover": null,
+        "available_ms": 1796145934224,
+        "as_of_seq": 171257
+      },
+      {
+        "time": 1796145900,
+        "open": 350.67,
+        "high": 350.805,
+        "low": 350.67,
+        "close": 350.79,
+        "fast": 350.7175000000001,
+        "slow": 350.69833333333355,
+        "crossover": null,
+        "available_ms": 1796145960391,
+        "as_of_seq": 171316
+      },
+      {
+        "time": 1796145960,
+        "open": 350.765,
+        "high": 350.78,
+        "low": 350.74,
+        "close": 350.76,
+        "fast": 350.7750000000001,
+        "slow": 350.73166666666685,
+        "crossover": null,
+        "available_ms": 1796146134203,
+        "as_of_seq": 171348
+      },
+      {
+        "time": 1796146080,
+        "open": 350.664,
+        "high": 350.675,
+        "low": 350.664,
+        "close": 350.675,
+        "fast": 350.7175000000001,
+        "slow": 350.74166666666684,
+        "crossover": "sell",
+        "available_ms": 1796146140331,
+        "as_of_seq": 171361
+      },
+      {
+        "time": 1796146140,
+        "open": 350.69,
+        "high": 350.77,
+        "low": 350.675,
+        "close": 350.73,
+        "fast": 350.7025000000001,
+        "slow": 350.72166666666686,
+        "crossover": null,
+        "available_ms": 1796146440546,
+        "as_of_seq": 171439
+      },
+      {
+        "time": 1796146380,
+        "open": 350.55,
+        "high": 350.55,
+        "low": 350.55,
+        "close": 350.55,
+        "fast": 350.6400000000001,
+        "slow": 350.65166666666687,
+        "crossover": null,
+        "available_ms": 1796146441520,
+        "as_of_seq": 171442
+      },
+      {
+        "time": 1796146440,
+        "open": 350.52,
+        "high": 350.54,
+        "low": 350.32,
+        "close": 350.44,
+        "fast": 350.4950000000001,
+        "slow": 350.57333333333355,
+        "crossover": null,
+        "available_ms": 1796146500463,
+        "as_of_seq": 171574
+      },
+      {
+        "time": 1796146500,
+        "open": 350.45,
+        "high": 350.4501,
+        "low": 350.45,
+        "close": 350.4501,
+        "fast": 350.44505000000015,
+        "slow": 350.48003333333355,
+        "crossover": null,
+        "available_ms": 1796147439852,
+        "as_of_seq": 171582
+      },
+      {
+        "time": 1796147400,
+        "open": 350.65,
+        "high": 350.71,
+        "low": 350.65,
+        "close": 350.71,
+        "fast": 350.58005000000014,
+        "slow": 350.53336666666695,
+        "crossover": "buy",
+        "available_ms": 1796148102371,
+        "as_of_seq": 171607
+      },
+      {
+        "time": 1796148060,
+        "open": 349.955,
+        "high": 350.04,
+        "low": 349.94,
+        "close": 349.96,
+        "fast": 350.33500000000015,
+        "slow": 350.3733666666669,
+        "crossover": "sell",
+        "available_ms": 1796148120205,
+        "as_of_seq": 171648
+      },
+      {
+        "time": 1796148120,
+        "open": 349.99,
+        "high": 350.1,
+        "low": 349.9,
+        "close": 349.925,
+        "fast": 349.9425000000001,
+        "slow": 350.19833333333355,
+        "crossover": null,
+        "available_ms": 1796149256922,
+        "as_of_seq": 171774
+      },
+      {
+        "time": 1796149200,
+        "open": 349.755,
+        "high": 349.755,
+        "low": 349.75,
+        "close": 349.75,
+        "fast": 349.8375000000001,
+        "slow": 349.87833333333356,
+        "crossover": null,
+        "available_ms": 1796149260983,
+        "as_of_seq": 171783
+      },
+      {
+        "time": 1796149260,
+        "open": 349.77,
+        "high": 349.77,
+        "low": 349.62,
+        "close": 349.63,
+        "fast": 349.68999999999994,
+        "slow": 349.76833333333326,
+        "crossover": null,
+        "available_ms": 1796149320443,
+        "as_of_seq": 171915
+      },
+      {
+        "time": 1796149320,
+        "open": 349.5963,
+        "high": 349.71,
+        "low": 349.585,
+        "close": 349.7,
+        "fast": 349.66499999999996,
+        "slow": 349.6933333333333,
+        "crossover": null,
+        "available_ms": 1796149380789,
+        "as_of_seq": 172045
+      },
+      {
+        "time": 1796149380,
+        "open": 349.6537,
+        "high": 349.96,
+        "low": 349.6537,
+        "close": 349.95,
+        "fast": 349.825,
+        "slow": 349.76,
+        "crossover": "buy",
+        "available_ms": 1796149440097,
+        "as_of_seq": 172178
+      }
+    ],
+    "totals": {
+      "cash": "9648.88",
+      "position": "1.0",
+      "cost_basis": "351.12",
+      "position_value": "349.89",
+      "realized": "0.00",
+      "unrealized": "-1.23",
+      "equity": "9998.77",
+      "total_pnl": "-1.23",
+      "fees": "1.00",
+      "return_pct": -0.0123,
+      "max_drawdown_pct": 0.0133,
+      "mark": 349.89,
+      "mark_source_ms": 1796149473000
+    },
+    "pending": false,
+    "recent_orders": [
+      {
+        "id": 1,
+        "side": "buy",
+        "status": "filled",
+        "signal_time": 1796149380,
+        "decision_ms": 1796149442884,
+        "decision_seq": 172181,
+        "quantity": 1,
+        "reason": "Filled at next eligible received quote with configured slippage",
+        "fill_id": 1,
+        "ai_decision_id": "df68dfbc-6441-4b20-9687-5e3c8226921e",
+        "expires_ms": 1796149472884
+      }
+    ],
+    "recent_fills": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "side": "buy",
+        "quantity": "1.0",
+        "price": "350.119973",
+        "gross": "350.12",
+        "fee": "1.00",
+        "realized": "0",
+        "source_ms": 1796149444000,
+        "received_ms": 1796149445225,
+        "receipt_seq": 172189,
+        "cash_after": "9648.88",
+        "position_after": "1.0"
+      }
+    ],
+    "candidate_action": "hold",
+    "assumptions": "Long or flat; fixed quantity; full fills at next eligible received quote; entry cost includes fee; no leverage, shorting, interest, taxes or forced final sale."
+  },
+  "text": "**Account Status:**\n* **Symbol:** AAPL\n* **Snapshot Time:** 1796149475413 ms (live feed from saved Yahoo Finance WebSocket observations, replayed in receipt order).\n* **Cash:** $9,648.88\n* **Position:** 1.0 share (Cost basis: $351.12, Position value: $349.89 at mark price $349.89, Unrealized PnL: -$1.23)\n* **Equity:** $9,998.77 (Total PnL: -$1.23, Return: -0.0123%)\n\n**Latest AI Decision:**\nThe latest candidate action is **\"hold\"**. The AI previously executed a buy order (Fill ID 1 at $350.119973 plus a $1.00 fee) based on a \"buy\" crossover signal at time 1796149380. Having established the long position, the system is currently holding with no new crossover signal or pending orders.",
+  "model": "gemini-3.5-flash-lite",
+  "usage": {
+    "promptTokenCount": 3987,
+    "candidatesTokenCount": 245,
+    "totalTokenCount": 4232,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3987
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

@@ -61,3 +61,8 @@ A separate 55.023-second MP4 was exported locally by speeding up the complete re
 ## Part 4.2 continuation
 
 The November 16 continuation is recorded in [Part 4.2 evidence](part-4.2/evidence-log.md). The earlier report and demo remain archived as Part 4.1 evidence.
+
+
+## Part 4.3 continuation
+
+The December 1 work is recorded in [Part 4.3 evidence](part-4.3/evidence-log.md). Part 4.1/4.2 evidence and reports remain archived. This part adds separate real-provider decision, chat, image and audio checks and does not reuse the older demo video.

@@ -1,15 +1,17 @@
-# Part 4.2 handoff
+# Part 4.3 handoff
 
-Work on `codex/assignment4-part2` in the separate Assignment 4 folder. The Part 4.1 report is preserved at docs/assignment-4-part-1-report-archive.md. Preserve the ignored market database and its real observations.
+Current branch: `codex/assignment4-part3`, based on completed Part 4.2 commit `a939e22693c9765992e3c09652acc608a371dfba`. Both earlier reports are archived. The ignored local market database is preserved.
 
-Implemented: SMA(3)/SMA(8) overlays and crossover markers; configurable lengths; frozen receipt-time strategy; paper accounts; orders/fills and Decimal accounting; saved-Yahoo and synthetic-practice backtests; equity/drawdown and trade tables; persistent state; backend/reference/frontend/browser tests; Actions workflow on push/PR. No Part 4.3 AI/audio or real trading.
+Implemented: Gemini structured decision endpoint and bounded automatic bot; SMA-gated actions and post-response checks; durable context/response/check/order/fill audit; grounded chat; actual chart-PNG vision; two-way Gemini Live audio with browser PCM capture/playback/transcripts and cleanup; first-person report/design/evidence; failure tests and existing Actions workflow with AI disabled.
 
-Running locally: frontend http://127.0.0.1:5174/, backend port 8004. Start commands and offline browser harness are in README.
+Gemini/key reuse was approved December 1. No new packages were needed. The key is in ignored root .env only. Models verified: gemini-3.5-flash-lite and gemini-3.8-live.
 
-Verification: 27 backend tests, 8 frontend unit tests, 5 browser tests and production build. Real AAPL backtest created through browser: 15,405 receipts, 728 completed strategy candles, 94 fills, −$104.49 P/L after fees/slippage. A separate paper account was started flat and processes new crossover signals. My later five-unit video backtest used 18,664 receipts and 786 closed candles, produced 100 fills, and ended at $9,843.40 (−$156.60 P/L). The original journal was untouched except normal live collection and additive simulation tables.
+Local app: frontend http://127.0.0.1:5174/, backend 8004. Start commands are in README. Keep a single worker. AI automation is paused after verification; restarting never silently resumes it. Existing SMA-only accounts retain their original behavior.
 
-Publication and submission:
-1. DONE: I personally reviewed the new code in VS Code and accepted the Part 4.2 browser behavior on November 16, 2026. I authorized committing, pushing and verification.
-2. DONE: The reviewed application is published at `3bd8073930d965bc2fde77cb1d6f073e51bc4639` on `codex/assignment4-part2`. [GitHub Actions](https://github.com/treyfoerster41-creator/IST-402-Project-4/actions/runs/43910474072) passed from a clean checkout, and an earlier unauthenticated clone confirmed public repository access. The application commit and CI result are in report.md and evidence/part-4.2/final-application-ci.json.
-3. DONE: I recorded the updated interface with five units per buy, supplied [the Part 4.2 Kaltura video](https://psu.mediaspace.kaltura.com/media/t/1_b8wzer9g), and confirmed private-browser access. The original 79.465-second silent video is my selected version. Its saved run and video review are documented in evidence/part-4.2/.
-4. I will upload only report.md to Canvas. Canvas submission is still pending.
+Checks: 45 backend tests, 8 frontend tests, 11 browser tests and production build passed. Live bot produced one approved/fillable AAPL buy among six decisions. Real chat, image interpretation and an audio round trip succeeded. Student personally confirmed speaking and hearing Gemini reply. Evidence is in evidence/part-4.3. The separate clean-install record describes an uncommitted snapshot; final submitted-commit checkout/CI is still pending.
+
+Next:
+1. DONE December 1: student confirmed full VS Code/browser review and explicitly authorized commit, push and verification.
+2. After approval, commit/push to the existing repository, verify a clean checkout of the actual application commit and its GitHub Actions run, and update report/evidence with exact identifiers.
+3. Student records one 30–60 second combined demo/process screencast following docs/demo-checklist.md, provides the accessible link and confirms access.
+4. Finalize report.md and upload only that file to Canvas. No upload or presentation has been claimed.
