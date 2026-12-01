@@ -1,0 +1,10 @@
+{
+  "commit": "96d2a0a73ad18399179d3f68bef0dfa2beda6fc5",
+  "check": "first exact-commit clean-checkout browser run",
+  "result": "10 passed, 1 failed",
+  "observed_request": "POST /api/ai/decisions/",
+  "http_status": 404,
+  "cause": "Test observed the previous AI account header before creation/selection of the new account finished; selected input was transiently empty.",
+  "fix": "Await successful account-creation response, then wait for Assistant context to equal the returned new account ID before API assertions.",
+  "scope": "Browser test synchronization; no trading or application behavior changed."
+}

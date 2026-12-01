@@ -2,7 +2,13 @@ import {test, expect} from '@playwright/test';
 
 async function createAI(page) {
   await page.goto('/');
+  const createdResponse=page.waitForResponse(r=>r.url().endsWith('/api/ai/accounts') && r.request().method()==='POST');
   await page.getByRole('button',{name:'Create AI paper account'}).click();
+  const response=await createdResponse;
+  expect(response.ok()).toBeTruthy();
+  const created=await response.json();
+  // The old account header can remain visible while the new account is loading.
+  await expect(page.getByLabel('Assistant context')).toHaveValue(created.id);
   await expect(page.locator('.ai-account-header')).toContainText('AI paper account');
 }
 
